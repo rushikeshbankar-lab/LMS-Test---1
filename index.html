@@ -67,6 +67,8 @@
     .section { margin-top: 35px; }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
     .section-heading h2 { margin: 6px 0 0; }
+    .page-heading { font-size: clamp(34px, 4vw, 48px); letter-spacing: -2px; margin: 9px 0 0; }
+    .page-heading--simulator { font-size: clamp(37px, 5vw, 56px); letter-spacing: -2.7px; margin: 10px 0 14px; }
     .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
     .card { border: 1px solid var(--line); border-radius: 19px; background: var(--surface); box-shadow: 0 8px 26px #26314d08; }
     .loader-card { padding: 26px; }
@@ -102,6 +104,7 @@
     .field input::placeholder { color: #9aa2b3; }
     .copy-row { display: flex; align-items: center; gap: 14px; }
     .copy-status { min-height: 22px; color: var(--green); font-size: 13px; font-weight: 650; }
+    .prompt-actions .copy-status { display: block; margin-top: 8px; }
     .copy-status[data-kind="error"] { color: #b9414a; }
     .companion-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; align-items: start; }
     .topic-sidebar { padding: 12px; }
@@ -275,7 +278,7 @@
     </section>
 
     <section class="page" id="panel-lecture" role="tabpanel" aria-labelledby="tab-lecture" data-panel="lecture" hidden>
-      <div class="section-heading"><div><span class="eyebrow">Your lesson, organized</span><h1 style="font-size:clamp(34px,4vw,48px);letter-spacing:-2px;margin:9px 0 0">Lecture Companion</h1></div><p id="topic-count" aria-live="polite"></p></div>
+      <div class="section-heading"><div><span class="eyebrow">Your lesson, organized</span><h1 class="page-heading">Lecture Companion</h1></div><p id="topic-count" aria-live="polite"></p></div>
       <div id="companion-empty" class="card companion-empty">
         <div class="empty-symbol" aria-hidden="true">▤</div><h2>Your lesson is ready when you are</h2><p>Load the Lesson_Content.xlsx file from the Home tab to see each topic's teaching notes and student activity here.</p><button class="primary-button" type="button" data-go="home">Go to Home to load content</button>
       </div>
@@ -287,7 +290,7 @@
             <section class="notes-panel" aria-labelledby="notes-heading"><h3 id="notes-heading">Teaching Notes</h3><ul id="notes-list" class="notes-list"></ul></section>
             <div>
               <section class="activity-card" aria-labelledby="activity-heading"><div class="activity-kicker">For your students</div><h3 id="activity-heading">Student Activity</h3><p id="activity-text" class="activity-text"></p></section>
-              <div class="prompt-actions"><button class="secondary-button" id="copy-student-prompt" type="button">Copy Student Prompt</button><span class="copy-status" id="student-copy-status" role="status" aria-live="polite" style="display:block;margin-top:8px"></span></div>
+              <div class="prompt-actions"><button class="secondary-button" id="copy-student-prompt" type="button">Copy Student Prompt</button><span class="copy-status" id="student-copy-status" role="status" aria-live="polite"></span></div>
             </div>
           </div>
         </article>
@@ -295,7 +298,7 @@
     </section>
 
     <section class="page" id="panel-simulator" role="tabpanel" aria-labelledby="tab-simulator" data-panel="simulator" hidden>
-      <span class="eyebrow">Interactive Simulator</span><h1 style="font-size:clamp(37px,5vw,56px);letter-spacing:-2.7px;margin:10px 0 14px">Dose-Response Explorer</h1>
+      <span class="eyebrow">Interactive Simulator</span><h1 class="page-heading--simulator">Dose-Response Explorer</h1>
       <p class="sim-intro">Dosage matters: too little may not help, while too much can raise the chance of harm. Drag the slider to explore a simplified therapeutic window and see how effect and risk change together.</p>
       <section class="card simulator" aria-label="Dose-response simulation">
         <div class="dose-head"><label for="dose-slider">Dose Amount</label><output class="dose-value" id="dose-value" for="dose-slider">50</output></div>
@@ -305,8 +308,8 @@
         </div>
         <p class="status-message" id="dose-status" data-zone="therapeutic" role="status" aria-live="polite">Good — this dose falls within the typical therapeutic window.</p>
         <div class="bars">
-          <div class="bar-card"><div class="bar-label"><span>Effect Level</span><output id="effect-value">75%</output></div><div class="bar-track" role="progressbar" aria-label="Illustrative effect level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"><div class="bar-fill effect" id="effect-bar" style="width:75%"></div></div></div>
-          <div class="bar-card"><div class="bar-label"><span>Risk Level</span><output id="risk-value">1%</output></div><div class="bar-track" role="progressbar" aria-label="Illustrative risk level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><div class="bar-fill risk" id="risk-bar" style="width:1%"></div></div></div>
+          <div class="bar-card"><div class="bar-label"><span>Effect Level</span><output id="effect-value">75%</output></div><div class="bar-track" role="progressbar" aria-label="Illustrative effect level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"><div class="bar-fill effect" id="effect-bar"></div></div></div>
+          <div class="bar-card"><div class="bar-label"><span>Risk Level</span><output id="risk-value">1%</output></div><div class="bar-track" role="progressbar" aria-label="Illustrative risk level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="1"><div class="bar-fill risk" id="risk-bar"></div></div></div>
         </div>
         <p class="sim-note">This is a simplified teaching simulation to illustrate a concept, not real pharmacological data or medical advice.</p>
       </section>
@@ -469,6 +472,8 @@
           setFileState(`Content loaded successfully — ${topics.length} ${topics.length === 1 ? 'topic is' : 'topics are'} ready in Lecture Companion.`, 'success');
         } catch (error) {
           setFileState(error instanceof Error ? error.message : 'Something went wrong while reading the workbook. Please check the file and try again.', 'error');
+        } finally {
+          fileInput.value = '';
         }
       });
 
